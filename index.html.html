@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر شهد | هدايا فاخرة ومميزة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #e91e63;
+            --secondary-pink: #f8bbd9;
+            --light-pink: #fce4ec;
+            --dark-pink: #c2185b;
+            --gold: #ffd700;
+            --dark: #333;
+            --light: #fff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #fef6f9;
+            color: var(--dark);
+            line-height: 1.8;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* خلفية شفافة مع أيقونات */
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.08;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(circle at 20% 30%, var(--primary-pink) 2px, transparent 3px),
+                radial-gradient(circle at 80% 70%, var(--dark-pink) 2px, transparent 3px),
+                radial-gradient(circle at 40% 80%, var(--gold) 2px, transparent 3px),
+                radial-gradient(circle at 60% 20%, var(--primary-pink) 2px, transparent 3px);
+            background-size: 150px 150px;
+        }
+        
+        .floating-icons {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+        }
+        
+        .icon {
+            position: absolute;
+            font-size: 3rem;
+            color: var(--primary-pink);
+            animation: float 15s infinite linear;
+        }
+        
+        .icon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .icon:nth-child(2) { top: 20%; right: 15%; animation-delay: 3s; }
+        .icon:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 6s; }
+        .icon:nth-child(4) { bottom: 20%; right: 25%; animation-delay: 9s; }
+        .icon:nth-child(5) { top: 40%; left: 15%; animation-delay: 12s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        /* الهيدر - غير ثابت */
+        header {
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.98) 0%, rgba(194, 24, 91, 0.98) 100%);
+            color: var(--light);
+            padding: 1.2rem 5%;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 25px rgba(233, 30, 99, 0.3);
+            border-bottom: 3px solid var(--gold);
+            transition: transform 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .logo-text h1 {
+            font-size: 2.3rem;
+            font-family: 'Scheherazade New', serif;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .logo-text .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            color: var(--light);
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background-color: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        nav a:hover::after {
+            width: 80%;
+        }
+        
+        .nav-icon {
+            margin-left: 8px;
+        }
+        
+        .cta-button {
+            background: linear-gradient(to right, var(--gold), #ffcc00);
+            color: var(--dark);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+        }
+        
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.6);
+        }
+        
+        /* قسم البطل */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+            max-width: 1200px;
+            margin: 2rem auto;
+            border-radius: 30px;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            border: 1px solid rgba(233, 30, 99, 0.1);
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.1);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(233, 30, 99, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            color: var(--dark-pink);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-family: 'Scheherazade New', serif;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-pink), var(--gold));
+            border-radius: 2px;
+        }
+        
+        .highlight-box {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.1), rgba(255, 215, 0, 0.1));
+            padding: 20px 40px;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 2px dashed var(--primary-pink);
+            max-width: 800px;
+        }
+        
+        .highlight-box p {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            color: var(--dark-pink);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--gold);
+            transform: skewX(-15deg);
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-pink);
+            text-align: center;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.15);
+        }
+        
+        .feature i {
+            font-size: 3rem;
+            color: var(--primary-pink);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--light-pink), white);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .feature h3 {
+            color: var(--dark-pink);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        /* قسم المنتجات */
+        .products-section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--dark-pink);
+            margin-bottom: 4rem;
+            position: relative;
+            font-family: 'Scheherazade New', serif;
+        }
+        
+        .section-title::before, .section-title::after {
+            content: '✧';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+        
+        .section-title::before { right: -50px; }
+        .section-title::after { left: -50px; }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid #f0f0f0;
+            position: relative;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-pink), var(--gold));
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(233, 30, 99, 0.2);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--light-pink), var(--secondary-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-pink);
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(233, 30, 99, 0.1), rgba(255, 215, 0, 0.1));
+        }
+        
+        .product-info {
+            padding: 2rem;
+        }
+        
+        .product-info h3 {
+            color: var(--dark-pink);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+            min-height: 60px;
+        }
+        
+        .product-info p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            min-height: 100px;
+        }
+        
+        .btn {
+            display: block;
+            background: linear-gradient(to right, var(--primary-pink), var(--dark-pink));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to right, var(--dark-pink), #b01050);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.5);
+            transform: translateY(-3px);
+        }
+        
+        /* قسم التواصل */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.05), rgba(255, 215, 0, 0.05));
+            padding: 6rem 5%;
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path d="M20,20 Q50,10 80,20 T100,50 Q90,80 50,90 T0,50 Q10,20 20,20" fill="%23e91e63" opacity="0.03"/></svg>');
+            background-size: 300px;
+            opacity: 0.3;
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--gold);
+        }
+        
+        .contact-info h2 {
+            color: var(--dark-pink);
+            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            text-align: center;
+            font-family: 'Scheherazade New', serif;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .contact-item:hover {
+            background-color: var(--light-pink);
+            border-color: var(--secondary-pink);
+            transform: translateX(10px);
+        }
+        
+        .contact-icon {
+            font-size: 2.2rem;
+            color: var(--primary-pink);
+            margin-left: 1.5rem;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.1), rgba(255, 215, 0, 0.1));
+            border-radius: 50%;
+        }
+        
+        .contact-text h3 {
+            color: var(--dark-pink);
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        
+        .contact-text a, .contact-text p {
+            color: #555;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .contact-text a:hover {
+            color: var(--primary-pink);
+            text-decoration: underline;
+        }
+        
+        .phone-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-pink);
+            direction: ltr;
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.1), rgba(255, 215, 0, 0.1));
+            border-radius: 10px;
+            margin-top: 5px;
+        }
+        
+        .social-media {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.5);
+        }
+        
+        /* الفوتر */
+        footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: #ddd;
+            text-align: center;
+            padding: 4rem 5% 2rem;
+            margin-top: 5rem;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-pink), var(--gold));
+        }
+        
+        .footer-logo {
+            font-size: 3.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 1.5rem;
+            font-family: 'Scheherazade New', serif;
+            text-shadow: 0 2px 10px rgba(233, 30, 99, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-logo::after {
+            content: '💝';
+            position: absolute;
+            top: -15px;
+            right: -20px;
+            font-size: 1.8rem;
+            animation: spin 10s infinite linear;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .footer-tagline {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-right: auto;
+            margin-left: auto;
+            color: #bbb;
+            line-height: 1.8;
+        }
+        
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        /* شريط التحميل */
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-pink), var(--gold));
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* تحسينات للهواتف الصغيرة جداً */
+        @media (max-width: 1100px) {
+            .hero h2 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+            .section-title::before, .section-title::after { font-size: 2rem; }
+            .section-title::before { right: -40px; }
+            .section-title::after { left: -40px; }
+        }
+        
+        @media (max-width: 900px) {
+            .header-container { flex-direction: column; gap: 1.5rem; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+            .hero { padding: 4rem 1.5rem; margin: 1rem; }
+            .hero h2 { font-size: 2.5rem; }
+            .highlight-box p { font-size: 1.3rem; }
+            .features { gap: 2rem; }
+            .feature { width: 100%; max-width: 300px; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+            .contact-container { flex-direction: column; }
+            .contact-info { min-width: 100%; }
+        }
+        
+        @media (max-width: 640px) {
+            .hero { padding: 3rem 1rem; }
+            .hero h2 { font-size: 2.2rem; }
+            .hero h2::after { width: 150px; }
+            .section-title { font-size: 2rem; }
+            .section-title::before, .section-title::after { display: none; }
+            .logo-text h1 { font-size: 1.8rem; }
+            .logo-img { width: 60px; height: 60px; }
+            nav a { font-size: 1rem; padding: 6px 12px; }
+            .cta-button { padding: 10px 20px; font-size: 1rem; }
+            .highlight-box { padding: 15px 25px; }
+            .highlight-box p { font-size: 1.1rem; }
+            .feature { padding: 1.5rem; }
+            .feature i { font-size: 2.5rem; width: 70px; height: 70px; line-height: 70px; }
+            .product-info { padding: 1.5rem; }
+            .product-info h3 { font-size: 1.4rem; }
+            .btn { padding: 0.8rem 1.5rem; font-size: 1.1rem; }
+            .contact-info { padding: 2rem; }
+            .contact-item { padding: 1rem; }
+            .contact-icon { width: 60px; height: 60px; line-height: 60px; font-size: 1.8rem; margin-left: 1rem; }
+            .phone-number { font-size: 1.3rem; }
+            .social-icon { width: 50px; height: 50px; line-height: 50px; font-size: 1.5rem; }
+            .back-to-top { width: 45px; height: 45px; font-size: 1.3rem; bottom: 20px; left: 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h2 { font-size: 1.8rem; }
+            .section-title { font-size: 1.8rem; }
+            .logo-text h1 { font-size: 1.6rem; }
+            .logo-text .tagline { font-size: 0.9rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            .feature { width: 100%; }
+            .footer-logo { font-size: 2.8rem; }
+            .footer-tagline { font-size: 1.1rem; }
+        }
+        
+        @media (max-width: 360px) {
+            .hero h2 { font-size: 1.6rem; }
+            .section-title { font-size: 1.6rem; }
+            nav a { font-size: 0.9rem; padding: 5px 10px; }
+            .cta-button { padding: 8px 16px; font-size: 0.9rem; }
+        }
+        
+        /* تحسينات للشاشات الكبيرة جداً */
+        @media (min-width: 1600px) {
+            .hero, .products-section, .contact-container { max-width: 1500px; }
+            .hero h2 { font-size: 4rem; }
+            .section-title { font-size: 3.2rem; }
+        }
+        
+        /* تحسينات للطباعة */
+        @media print {
+            .background-pattern, .floating-icons, .back-to-top,
+            .cta-button, .btn, .social-media, nav { display: none !important; }
+            
+            body { background: white; color: black; }
+            .hero, .product-card, .contact-info { 
+                box-shadow: none; 
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التحميل -->
+    <div class="loading-bar" id="loadingBar"></div>
+    
+    <!-- خلفية شفافة مع أيقونات -->
+    <div class="background-pattern"></div>
+    <div class="floating-icons">
+        <div class="icon"><i class="fas fa-gem"></i></div>
+        <div class="icon"><i class="fas fa-heart"></i></div>
+        <div class="icon"><i class="fas fa-crown"></i></div>
+        <div class="icon"><i class="fas fa-star"></i></div>
+        <div class="icon"><i class="fas fa-gift"></i></div>
+    </div>
+    
+    <!-- الهيدر - غير ثابت -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://profilecdn.haraj.com.sa/17381312/avatar-md.webp" alt="شعار متجر شهد" class="logo-img" onerror="this.src='https://via.placeholder.com/150/e91e63/ffffff?text=شهد'">
+                <div class="logo-text">
+                    <h1>متجر شهد</h1>
+                    <p class="tagline">الأناقة بين يديك 💎 | هدايا تعبر عن المشاعر</p>
+                </div>
+            </div>
+            <nav>
+                <a href="#home"><i class="fas fa-home nav-icon"></i>الرئيسية</a>
+                <a href="#products"><i class="fas fa-gift nav-icon"></i>الخدمات</a>
+                <a href="#contact"><i class="fas fa-phone-alt nav-icon"></i>التواصل</a>
+                <a href="https://wa.me/c/966578342182" target="_blank" class="cta-button"><i class="fab fa-whatsapp"></i> كتالوج المنتجات</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- زر العودة للأعلى -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <h2>هدايا لا تُنسى من متجر شهد</h2>
+        
+        <div class="highlight-box">
+            <p>✨ <span class="highlight">الهدية الفريدة</span> تعبير عن المشاعر الحقيقية ✨</p>
+            <p style="margin-top: 15px; font-size: 1.3rem;">نقدم لك في متجر شهد أجمل الهدايا المصممة بدقة وعناية فائقة</p>
+        </div>
+        
+        <p style="font-size: 1.4rem; max-width: 900px; margin: 2rem auto;">
+            نحن نؤمن أن كل هدية تحمل <span class="highlight">قصة</span> وكل تفصيل يعبر عن <span class="highlight">مشاعر</span>، لذلك نحرص على تقديم أفضل ما لدينا لتجعل مناسباتك مميزة ولا تُنسى.
+        </p>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-gem"></i>
+                <h3>تصاميم فريدة</h3>
+                <p>تصاميم مبتكرة تناسب جميع الأذواق</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>توصيل عالمي</h3>
+                <p>توصيل لجميع أنحاء السعودية والعالم</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-award"></i>
+                <h3>جودة عالية</h3>
+                <p>منتجات بجودة عالية ودقة في التنفيذ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">خدماتنا المميزة</h2>
+        <div class="products-grid">
+            <!-- منتج 1 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-heart-circle-check"></i>
+                </div>
+                <div class="product-info">
+                    <h3>هدايا مخصصة بالاسم</h3>
+                    <p>هدايا فريدة تحمل اسم من تحب، مصممة بتقنيات حديثة ومواد عالية الجودة، مثالية للأعياد والمناسبات الخاصة.</p>
+                    <p style="color: var(--primary-pink); font-weight: 600; margin-bottom: 1.5rem;">اتصل بنا لمعرفة التفاصيل</p>
+                    <a href="https://wa.me/966578342182?text=مرحبًا، أريد الاستفسار عن الهدايا المخصصة بالاسم" target="_blank" class="btn">اطلب الآن عبر واتساب</a>
+                </div>
+            </div>
+            
+            <!-- منتج 2 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <div class="product-info">
+                    <h3>بوكسات الهدايا الفاخرة</h3>
+                    <p>تجميعات مميزة من الهدايا في علب فاخرة، تجمع بين الجمال والأناقة، مناسبة للخطوبة والزواج والأعياد.</p>
+                    <p style="color: var(--primary-pink); font-weight: 600; margin-bottom: 1.5rem;">اسأل عن التفاصيل والتخصيص</p>
+                    <a href="https://wa.me/966578342182?text=مرحبًا، أريد الاستفسار عن بوكسات الهدايا الفاخرة" target="_blank" class="btn">اطلب الآن عبر واتساب</a>
+                </div>
+            </div>
+            
+            <!-- منتج 3 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="product-info">
+                    <h3>هدايا رجالية راقية</h3>
+                    <p>اختيارات مميزة تناسب الرجل العصري، من إكسسوارات وعطور وأدوات شخصية بتصاميم عصرية وفاخرة.</p>
+                    <p style="color: var(--primary-pink); font-weight: 600; margin-bottom: 1.5rem;">تواصل معنا للاستعلام</p>
+                    <a href="https://wa.me/966578342182?text=مرحبًا، أريد الاستفسار عن الهدايا الرجالية الراقية" target="_blank" class="btn">اطلب الآن عبر واتساب</a>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 4rem;">
+            <a href="https://wa.me/c/966578342182" target="_blank" class="btn" style="display: inline-block; width: auto; padding: 1.2rem 4rem; font-size: 1.4rem;">
+                <i class="fab fa-whatsapp"></i> تصفح كامل الكتالوج على واتساب
+            </a>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>تواصل مع متجر شهد</h2>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>الواتساب للطلبات</h3>
+                        <a href="https://wa.me/c/966578342182" target="_blank" style="display: block; margin-top: 5px; color: var(--primary-pink);">📁 كتالوج المنتجات على واتساب</a>
+                        <div class="phone-number">+966 57 834 2182</div>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>منطقة التوصيل</h3>
+                        <p>نقوم بالتوصيل لجميع أنحاء</p>
+                        <p style="color: var(--primary-pink); font-weight: 600; margin-top: 5px;">المملكة العربية السعودية ودول العالم</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>البريد الإلكتروني</h3>
+                        <a href="mailto:matjrshahad@gmail.com">matjrshahad@gmail.com</a>
+                        <p>للتعاون والاستفسارات العامة</p>
+                    </div>
+                </div>
+                
+                <div class="social-media">
+                    <a href="https://www.tiktok.com/@m.ar.ha?_t=8qKQhKVyVkO&_r=1" target="_blank" class="social-icon">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://haraj.com.sa/@Matjarsha" target="_blank" class="social-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <a href="https://wa.me/966578342182" target="_blank" class="social-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:matjrshahad@gmail.com" class="social-icon">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-logo">شهد</div>
+        <p class="footer-tagline">
+            "الهدية الفريدة تعبر عن المشاعر الحقيقية" - في متجر شهد، نعتقد أن كل هدية تحمل قصة وتاريخ، لذلك نحرص على تقديم أفضل التصاميم التي تعبر عن مشاعركم وتجعل مناسباتكم مميزة.
+        </p>
+        
+        <div class="social-media">
+            <a href="https://www.tiktok.com/@m.ar.ha?_t=8qKQhKVyVkO&_r=1" target="_blank" class="social-icon" title="تيك توك">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://haraj.com.sa/@Matjarsha" target="_blank" class="social-icon" title="حراج">
+                <i class="fas fa-shopping-cart"></i>
+            </a>
+            <a href="https://wa.me/966578342182" target="_blank" class="social-icon" title="واتساب">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:matjrshahad@gmail.com" class="social-icon" title="البريد الإلكتروني">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+        
+        <p class="copyright">
+            © <span id="currentYear"></span> جميع الحقوق محفوظة | متجر شهد للهدايا الفاخرة<br>
+            هدايا فاخرة - تصميمات مخصصة - بوكسات مميزة - توصيل لجميع أنحاء السعودية والعالم
+        </p>
+    </footer>
+
+    <script>
+        // إضافة السنة الحالية تلقائيًا
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // شريط التحميل
+        window.addEventListener('load', function() {
+            const loadingBar = document.getElementById('loadingBar');
+            loadingBar.style.width = '100%';
+            setTimeout(() => {
+                loadingBar.style.opacity = '0';
+                setTimeout(() => {
+                    loadingBar.style.display = 'none';
+                }, 300);
+            }, 500);
+        });
+        
+        // تحديث شريط التحميل عند التمرير
+        window.addEventListener('scroll', function() {
+            const loadingBar = document.getElementById('loadingBar');
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            loadingBar.style.width = scrollPercent + '%';
+        });
+        
+        // زر العودة للأعلى
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // تأثيرات عند التمرير للعناصر
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر لإضافة تأثيرات
+        document.querySelectorAll('.product-card, .feature, .contact-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+        
+        // تحسين تجربة المستخدم للروابط الخارجية
+        document.querySelectorAll('a[target="_blank"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                console.log('فتح الرابط الخارجي: ' + this.href);
+            });
+        });
+        
+        // رسالة ترحيبية عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            console.log('مرحبًا بك في متجر شهد للهدايا الفاخرة!');
+        });
+        
+        // تحسين الأداء للهواتف
+        let isScrolling;
+        window.addEventListener('scroll', function() {
+            window.clearTimeout(isScrolling);
+            isScrolling = setTimeout(function() {
+                // إيقاف الرسوم المتحركة عند عدم التمرير
+            }, 66);
+        }, false);
+    </script>
+</body>
+</html>
